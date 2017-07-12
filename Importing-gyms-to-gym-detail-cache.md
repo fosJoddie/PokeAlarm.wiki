@@ -18,7 +18,7 @@ SELECT'gym_id','name','description','url'
 UNION ALL
 SELECT TO_BASE64(gym_id) as gym_id,name,trim(TRAILING '\n' FROM description) AS description,url FROM gymdetails
 INTO outfile 'exported_gyms.csv'
-FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n';
+FIELDS TERMINATED BY ';' ENCLOSED BY '\'' LINES TERMINATED BY '\n';
 ```
 
 You do now have a neatly exported file of gyms. Do note that the CSV file will not overwrite, and it WILL be saved wherever you run your SQL prompt from.
