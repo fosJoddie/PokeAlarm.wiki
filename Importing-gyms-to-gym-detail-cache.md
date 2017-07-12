@@ -14,7 +14,7 @@ If you already have gym info, you may skip to step 2
 ## Step 2. Export the gymdetails table from your database ##
  * Fire up your SQL command prompt (mysql -u root -p) and run:
 ```sql
-SELECT'gym_id','name','description','url'
+SELECT 'gym_id','name','description','url'
 UNION ALL
 SELECT TO_BASE64(gym_id) as gym_id,name,trim(TRAILING '\n' FROM description) AS description,url FROM gymdetails
 INTO outfile 'exported_gyms.csv'
