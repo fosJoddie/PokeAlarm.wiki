@@ -70,7 +70,7 @@ These optional parameters are entered at the same level as `"type":"slack"`.
 |--------------------|---------------------------------------------
 | `startup_message`  | confirmation post when PokeAlarm initialized
 
-These optional parameters below are applicable to the `pokemon`, `pokestop`, `egg`, `raid`, and `gym` sections of the JSON file.
+These optional parameters below are applicable to the `pokemon`, `pokestop`, `gym`, `egg`, and `raid` sections of the JSON file.
 
 | Parameters       | Description                                       | Default                                       |
 | -----------------|---------------------------------------------------|-----------------------------------------------|
@@ -127,7 +127,7 @@ These optional parameters below are applicable to the `pokemon`, `pokestop`, `eg
          "icon_url": "https://raw.githubusercontent.com/fosJoddie/PokeAlarm/raids/icons/egg_<raid_level>.png",
          "title": "A level <raid_level> raid is incoming!",
          "url": "<gmaps>",
-         "body": "The egg will hatch <begin_24h_time> (<begin_time_left>).",
+         "body": "The egg will hatch <begin_24h_time> (<begin_time_left>)."
      },
     "raid": {
          "username": "<pkmn> Raid",
