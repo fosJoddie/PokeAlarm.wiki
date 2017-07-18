@@ -9,7 +9,7 @@ Updated: 8 July 2017
 * [Notes](#notes)
 * [Introduction](#introduction)
   * [Upgrading from 3.1](#upgrading-from-3.1)
-  * [Filters](#Updating Filter Configuration)
+  * [Filters](#Updating-Filter-Configuration)
   * [Alarms](#alarms)
 
 ## Before you begin
@@ -32,20 +32,28 @@ PokeAlarm v3.2 introduces support for
 ## Upgrading from 3.1
 
 1. Update PokeAlarm  `git pull`
-2. Make sure requirements are in oder `pip install -r requirements.txt`
+2. Make sure requirements are in order `pip install -r requirements.txt`
 3. Change the configuration with the new raid filters - see the information below
 4. (Optional) modify your `alarms.json` to customize egg and raid messages.
 
 ### Updating Filter Configuration
-To use 3.2, existing filters.json file must be updated with the new section describing raids in filters.example.json. Either copy the new section into your existing configuration(s) or start from scratch by making a copy of the example file.
+To use 3.2, existing filters.json file must be updated with the two new sections describing eggs and raids in filters.example.json. Either copy the new sections into your existing configuration(s) or start from scratch by making a copy of the example file.
 
-The filter following filters are available:
+The filter following new egg filters are available:
 
 - **min_level**:  An integer describing the minimum level of the raid you want to send alarms about. Raids with a lower level will not be sent
 - **max_level**: An integer describing he maximum level of the raid you want to send alarms about. Raids with a higher level will not be sent
-- **ignore_eggs**: A boolean describing whether or not alarms should be sent if the raid does not yet have an active pokemon battle.
 
-The default pokemon filter  is kept the same way as pokemon filters for simplicity, but some values like iv and size will not have a meaningful use. Raid pokemon will only report CP and have perfect IVs. 
+Example eggs filter:
+```json
+ "eggs": {
+         "enabled":"True",
+         "min_level": "1",
+         "max_level": "5"
+ },
+```
+
+The default pokemon filter is used for raids and kept the same way as pokemon filters for simplicity, but some values like iv and size will not have a meaningful use. Raid pokemon will only report CP and have perfect IVs. 
 
 See the pokemon filter documentation (<https://github.com/kvangent/PokeAlarm/wiki/Filters> ) for more information.
 
@@ -53,11 +61,6 @@ Example raids filter:
 ```json
 "raids":{
         "enabled":"True",
-        "filters": {
-            "min_level": "1",
-            "max_level": "5",
-            "ignore_eggs": "False"
-        },
         "default": {
             "min_dist":"0", "max_dist":"inf", "min_cp": "0", "max_cp": "999999", "min_iv":"0", "max_iv":"100",
             "min_atk": "0", "max_atk":"15", "min_def": "0", "max_def":"15", "min_sta": "0", "max_sta":"15",
